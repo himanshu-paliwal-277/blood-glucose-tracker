@@ -4,6 +4,10 @@ Sweety is a small web app for a diabetes patient. A user records up to four bloo
 
 The backend is Node.js and Express. The database is PostgreSQL. The frontend is React (Vite).
 
+## Live app
+
+https://blood-glucose-tracker-26.netlify.app/
+
 ## Demo login
 
 After you run the seed script, log in with:
@@ -20,7 +24,7 @@ You can also register a new account from the app. A new password must be at leas
 
 ## How to use the app
 
-1. Open the app at `http://localhost:5173` and log in, or create an account.
+1. Open https://blood-glucose-tracker-26.netlify.app/ (or `http://localhost:5173` if you are running it locally) and log in, or create an account.
 2. On **Readings**, pick a date, a time slot, and a whole number in mg/dl, then choose **Add reading**.
 3. The four slots are Morning (fasting), After breakfast, After lunch, and After dinner. Each slot can be used once per day.
 4. Use **Edit** to change a reading, or **Delete** and then confirm.
