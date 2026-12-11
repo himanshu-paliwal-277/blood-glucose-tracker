@@ -1,9 +1,10 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import { GuestRoute, ProtectedRoute } from './components/ProtectedRoute.jsx';
-import HomePage from './pages/HomePage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
+import ReadingsPage from './pages/ReadingsPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
+import ReportsPage from './pages/ReportsPage.jsx';
 
 export default function App() {
   return (
@@ -29,7 +30,15 @@ export default function App() {
           path="/"
           element={
             <ProtectedRoute>
-              <HomePage />
+              <ReadingsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/reports"
+          element={
+            <ProtectedRoute>
+              <ReportsPage />
             </ProtectedRoute>
           }
         />

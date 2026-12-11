@@ -25,7 +25,7 @@ export default function LoginPage() {
   }
 
   return (
-    <section className="card">
+    <section className="card card-narrow">
       <h1>Log in</h1>
       <p className="lede">Use the account you registered for Sweety.</p>
       <form onSubmit={handleSubmit} className="form">

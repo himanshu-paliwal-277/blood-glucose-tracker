@@ -26,7 +26,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <section className="card">
+    <section className="card card-narrow">
       <h1>Create account</h1>
       <p className="lede">Register with your name, email, and a password of at least 8 characters.</p>
       <form onSubmit={handleSubmit} className="form">
