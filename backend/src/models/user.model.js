@@ -29,3 +29,12 @@ export async function createUser({ name, email, passwordHash }) {
   );
   return result.rows[0];
 }
+
+export async function updateUserAuth({ id, name, passwordHash }) {
+  await pool.query(
+    `UPDATE users
+     SET name = $1, password_hash = $2
+     WHERE id = $3`,
+    [name, passwordHash, id]
+  );
+}

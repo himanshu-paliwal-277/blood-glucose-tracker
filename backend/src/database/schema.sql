@@ -5,3 +5,20 @@ CREATE TABLE IF NOT EXISTS users (
   password_hash TEXT NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE TABLE IF NOT EXISTS readings (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  reading_date DATE NOT NULL,
+  slot VARCHAR(32) NOT NULL,
+  value INTEGER NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT readings_slot_check CHECK (
+    slot IN ('morning_fasting', 'after_breakfast', 'after_lunch', 'after_dinner')
+  ),
+  CONSTRAINT readings_value_check CHECK (value BETWEEN 40 AND 600),
+  CONSTRAINT readings_user_date_slot_unique UNIQUE (user_id, reading_date, slot)
+);
+
+CREATE INDEX IF NOT EXISTS readings_user_date_idx ON readings (user_id, reading_date);
